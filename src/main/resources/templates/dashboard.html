@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Dashboard')}"></div>
+
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Overview</p>
+            <h2>Welcome, <span th:text="${currentUserName}">User</span>.</h2>
+            <p class="muted">Use the cards below to see the current state of the library and jump into the management pages.</p>
+            <div class="actions">
+                <a class="button" href="/books">Open books</a>
+                <a class="button secondary" href="/issues/mine">My issues</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stats-grid">
+                <div class="stat">
+                    <strong th:text="${bookCount}">0</strong>
+                    <span>Total books</span>
+                </div>
+                <div class="stat">
+                    <strong th:text="${authorCount}">0</strong>
+                    <span>Authors</span>
+                </div>
+                <div class="stat">
+                    <strong th:text="${activeIssueCount}">0</strong>
+                    <span>Active issues</span>
+                </div>
+                <div class="stat">
+                    <strong th:text="${borrowedCount}">0</strong>
+                    <span>Your active loans</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Quick Links</p>
+                <h3>Navigate by role</h3>
+            </div>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h4>Catalog</h4>
+                <p class="muted">Browse books and authors. Staff can create, edit, and remove entries.</p>
+                <div class="actions">
+                    <a class="button secondary" href="/books">Books</a>
+                    <a class="button secondary" href="/authors">Authors</a>
+                </div>
+            </div>
+            <div class="card" th:if="${isStaff}">
+                <h4>Issue Control</h4>
+                <p class="muted">Librarians and administrators can issue books, inspect active loans, and process returns.</p>
+                <div class="actions">
+                    <a class="button secondary" href="/issues">Issues</a>
+                    <a class="button secondary" href="/issues/new">New issue</a>
+                </div>
+            </div>
+            <div class="card" th:if="${isAdmin}">
+                <h4>Administration</h4>
+                <p class="muted">Administrators can create users and assign roles.</p>
+                <div class="actions">
+                    <a class="button secondary" href="/users">Users</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

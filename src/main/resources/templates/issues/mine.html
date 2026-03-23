@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Issues | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('My Issues')}"></div>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Borrowing history</p>
+                <h2>My Issues</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Returned</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="issue : ${history}">
+                    <td th:text="${issue.book.title}">Book</td>
+                    <td th:text="${#temporals.format(issue.issuedAt, 'dd MMM yyyy HH:mm')}">Issued</td>
+                    <td th:text="${#temporals.format(issue.dueAt, 'dd MMM yyyy HH:mm')}">Due</td>
+                    <td th:text="${issue.returnedAt != null ? #temporals.format(issue.returnedAt, 'dd MMM yyyy HH:mm') : '-'}">Returned</td>
+                    <td><span class="badge" th:text="${issue.status}">ISSUED</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

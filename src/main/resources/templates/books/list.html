@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Books')}"></div>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Catalog</p>
+                <h2>Books</h2>
+            </div>
+            <div class="filters">
+                <form action="/books" method="get" class="filters">
+                    <input type="search" name="q" placeholder="Search title, ISBN, or category" th:value="${query}">
+                    <button class="button secondary" type="submit">Search</button>
+                </form>
+                <a class="button" href="/books/new" th:if="${isStaff}">Add book</a>
+            </div>
+        </div>
+
+        <div class="alert success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Category</th>
+                    <th>Copies</th>
+                    <th th:if="${isStaff}">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="book : ${books}">
+                    <td>
+                        <div th:text="${book.title}">Title</div>
+                        <small class="muted">ID <span th:text="${book.id}"></span></small>
+                    </td>
+                    <td th:text="${book.author.name}">Author</td>
+                    <td th:text="${book.isbn}">ISBN</td>
+                    <td th:text="${book.category}">Category</td>
+                    <td>
+                        <span class="badge success" th:text="${book.availableCopies + ' / ' + book.totalCopies}">0 / 0</span>
+                    </td>
+                    <td th:if="${isStaff}">
+                        <div class="table-actions">
+                            <a class="button secondary" th:href="@{|/books/${book.id}/edit|}">Edit</a>
+                            <form th:action="@{|/books/${book.id}/delete|}" method="post">
+                                <button type="submit" class="button secondary">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

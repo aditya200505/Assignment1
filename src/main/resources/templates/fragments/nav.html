@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="nav(title)">
+    <div class="brand">
+        <div class="brand-mark">LM</div>
+        <div>
+            <p class="eyebrow">Library Management System</p>
+            <h1 th:text="${title}">Library</h1>
+        </div>
+    </div>
+    <nav class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/authors">Authors</a>
+        <a href="/issues/mine">My Issues</a>
+        <a href="/issues" th:if="${isStaff}">Issues</a>
+        <a href="/users" th:if="${isAdmin}">Users</a>
+    </nav>
+    <div class="user-chip">
+        <span th:if="${currentUserName != null}" th:text="${currentUserName}">User</span>
+        <a th:if="${currentUserName == null}" href="/login" class="button secondary">Login</a>
+        <form th:if="${currentUserName != null}" action="/logout" method="post">
+            <button type="submit" class="button secondary">Logout</button>
+        </form>
+    </div>
+</header>
+</body>
+</html>

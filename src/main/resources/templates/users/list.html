@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Users')}"></div>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Administration</p>
+                <h2>Users</h2>
+            </div>
+            <a class="button" href="/users/new">Add user</a>
+        </div>
+
+        <div class="alert success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Full name</th>
+                    <th>Username</th>
+                    <th>Roles</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.fullName}">Name</td>
+                    <td th:text="${user.username}">Username</td>
+                    <td>
+                        <span class="badge" th:each="role : ${user.roles}" th:text="${role.name}" style="margin-right: 6px;"></span>
+                    </td>
+                    <td>
+                        <span class="badge success" th:if="${user.active}">Active</span>
+                        <span class="badge danger" th:if="${!user.active}">Inactive</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

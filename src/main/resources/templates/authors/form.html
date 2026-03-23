@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Form | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Author Form')}"></div>
+
+    <section class="section">
+        <div class="card">
+            <form th:action="@{/authors}" th:object="${authorForm}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{id}">
+                <div class="alert error full" th:if="${#fields.hasGlobalErrors()}">
+                    <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+                </div>
+                <div class="field full">
+                    <label for="name">Author name</label>
+                    <input id="name" type="text" th:field="*{name}">
+                    <small class="muted" th:errors="*{name}"></small>
+                </div>
+                <div class="field full">
+                    <label for="biography">Biography</label>
+                    <textarea id="biography" th:field="*{biography}"></textarea>
+                </div>
+                <div class="form-actions full">
+                    <button type="submit" class="button">Save</button>
+                    <a href="/authors" class="button secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

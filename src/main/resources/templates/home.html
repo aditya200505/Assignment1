@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Welcome')}"></div>
+
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Server-rendered library portal</p>
+            <h2>Manage books, authors, members, and issue records from one place.</h2>
+            <p>
+                This Spring Boot application uses JPA, Lombok, and form-based security to keep the workflow
+                simple: log in, manage the catalog, and track lending activity without any REST endpoints.
+            </p>
+            <div class="actions">
+                <a class="button" href="/login">Login to continue</a>
+                <a class="button secondary" href="/books">Browse books</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <p class="eyebrow">Demo accounts</p>
+            <div class="stat">
+                <strong>admin / admin123</strong>
+                <span>Full access</span>
+            </div>
+            <div class="stat" style="margin-top: 12px;">
+                <strong>librarian / lib12345</strong>
+                <span>Catalog and issue management</span>
+            </div>
+            <div class="stat" style="margin-top: 12px;">
+                <strong>member / member123</strong>
+                <span>Browse and review personal loans</span>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issues | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Issues')}"></div>
+
+    <section class="section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Circulation</p>
+                <h2>Active Issue Records</h2>
+            </div>
+            <a class="button" href="/issues/new">Issue book</a>
+        </div>
+
+        <div class="alert success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Borrower</th>
+                    <th>Issued</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="issue : ${activeIssues}">
+                    <td>
+                        <div th:text="${issue.book.title}">Book</div>
+                        <small class="muted" th:text="${issue.book.author.name}">Author</small>
+                    </td>
+                    <td th:text="${issue.borrower.fullName}">Borrower</td>
+                    <td th:text="${#temporals.format(issue.issuedAt, 'dd MMM yyyy HH:mm')}">Issued</td>
+                    <td th:text="${#temporals.format(issue.dueAt, 'dd MMM yyyy HH:mm')}">Due</td>
+                    <td><span class="badge" th:text="${issue.status}">ISSUED</span></td>
+                    <td>
+                        <form th:action="@{|/issues/${issue.id}/return|}" method="post">
+                            <button type="submit" class="button secondary">Return</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

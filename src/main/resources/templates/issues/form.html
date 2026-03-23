@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Issue Book')}"></div>
+
+    <section class="section">
+        <div class="card">
+            <form th:action="@{/issues}" th:object="${issueForm}" method="post" class="form-grid">
+                <div class="alert error full" th:if="${#fields.hasGlobalErrors()}">
+                    <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+                </div>
+                <div class="field">
+                    <label for="bookId">Book</label>
+                    <select id="bookId" th:field="*{bookId}">
+                        <option value="">Select book</option>
+                        <option th:each="book : ${books}"
+                                th:value="${book.id}"
+                                th:text="${book.title + ' (' + book.availableCopies + ' available)'}"></option>
+                    </select>
+                    <small class="muted" th:errors="*{bookId}"></small>
+                </div>
+                <div class="field">
+                    <label for="borrowerId">Borrower</label>
+                    <select id="borrowerId" th:field="*{borrowerId}">
+                        <option value="">Select borrower</option>
+                        <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.fullName + ' (' + user.username + ')'}"></option>
+                    </select>
+                    <small class="muted" th:errors="*{borrowerId}"></small>
+                </div>
+                <div class="form-actions full">
+                    <button type="submit" class="button">Issue</button>
+                    <a href="/issues" class="button secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

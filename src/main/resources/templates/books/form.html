@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Form | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('Book Form')}"></div>
+
+    <section class="section">
+        <div class="card">
+            <form th:action="@{/books}" th:object="${bookForm}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{id}">
+                <div class="alert error full" th:if="${#fields.hasGlobalErrors()}">
+                    <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+                </div>
+                <div class="field">
+                    <label for="isbn">ISBN</label>
+                    <input id="isbn" type="text" th:field="*{isbn}">
+                    <small class="muted" th:errors="*{isbn}"></small>
+                </div>
+                <div class="field">
+                    <label for="totalCopies">Total copies</label>
+                    <input id="totalCopies" type="number" min="1" th:field="*{totalCopies}">
+                    <small class="muted" th:errors="*{totalCopies}"></small>
+                </div>
+                <div class="field full">
+                    <label for="title">Title</label>
+                    <input id="title" type="text" th:field="*{title}">
+                    <small class="muted" th:errors="*{title}"></small>
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <input id="category" type="text" th:field="*{category}">
+                </div>
+                <div class="field">
+                    <label for="authorId">Author</label>
+                    <select id="authorId" th:field="*{authorId}">
+                        <option value="">Select author</option>
+                        <option th:each="author : ${authors}" th:value="${author.id}" th:text="${author.name}"></option>
+                    </select>
+                    <small class="muted" th:errors="*{authorId}"></small>
+                </div>
+                <div class="form-actions full">
+                    <button type="submit" class="button">Save</button>
+                    <a href="/books" class="button secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

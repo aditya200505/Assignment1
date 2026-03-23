@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="auth-wrap">
+    <section class="auth-card">
+        <p class="eyebrow">Library Management System</p>
+        <h2>Sign in</h2>
+        <p class="muted">Use one of the seeded accounts to access the role-based pages.</p>
+
+        <div class="alert success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert success" th:if="${param.logout}">You have been logged out.</div>
+        <div class="alert error" th:if="${param.error}">Invalid username or password.</div>
+
+        <form action="/login" method="post" class="grid-2">
+            <div class="field full">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username" required>
+            </div>
+            <div class="field full">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="form-actions full">
+                <button type="submit" class="button">Login</button>
+                <a href="/" class="button secondary">Back to home</a>
+            </div>
+        </form>
+
+        <div class="card" style="margin-top: 18px; background: rgba(255, 255, 255, 0.6);">
+            <p class="muted" style="margin-top: 0;">New here?</p>
+            <a class="button secondary" href="/register">Create a free member account</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

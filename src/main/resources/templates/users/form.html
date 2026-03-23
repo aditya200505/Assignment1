@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Form | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments/nav :: nav('User Form')}"></div>
+
+    <section class="section">
+        <div class="card">
+            <form th:action="@{/users}" th:object="${userForm}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{id}">
+                <div class="alert error full" th:if="${#fields.hasGlobalErrors()}">
+                    <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+                </div>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" th:field="*{username}">
+                    <small class="muted" th:errors="*{username}"></small>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" th:field="*{password}">
+                    <small class="muted" th:errors="*{password}"></small>
+                </div>
+                <div class="field full">
+                    <label for="fullName">Full name</label>
+                    <input id="fullName" type="text" th:field="*{fullName}">
+                    <small class="muted" th:errors="*{fullName}"></small>
+                </div>
+                <div class="field">
+                    <label for="active">Status</label>
+                    <select id="active" th:field="*{active}">
+                        <option th:value="true">Active</option>
+                        <option th:value="false">Inactive</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="roleIds">Roles</label>
+                    <select id="roleIds" th:field="*{roleIds}" multiple="multiple" size="4">
+                        <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}"></option>
+                    </select>
+                    <small class="muted" th:errors="*{roleIds}"></small>
+                </div>
+                <div class="form-actions full">
+                    <button type="submit" class="button">Save</button>
+                    <a href="/users" class="button secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+</body>
+</html>

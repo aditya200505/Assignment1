@@ -1,0 +1,428 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< org.example:assignment_demo1 >--------------------
+[INFO] Building assignment_demo1 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.4:run (default-cli) > test-compile @ assignment_demo1 >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ assignment_demo1 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 14 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ assignment_demo1 ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ assignment_demo1 ---
+[INFO] skip non existing resourceDirectory C:\Users\VICTUS\IdeaProjects\assignment_demo1\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ assignment_demo1 ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.0.4:run (default-cli) < test-compile @ assignment_demo1 <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.4:run (default-cli) @ assignment_demo1 ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.4)
+
+2026-03-23T17:04:41.461+05:30  INFO 17676 --- [assignment_demo1] [           main] o.e.a.AssignmentDemo1Application         : Starting AssignmentDemo1Application using Java 25.0.2 with PID 17676 (C:\Users\VICTUS\IdeaProjects\assignment_demo1\target\classes started by VICTUS in C:\Users\VICTUS\IdeaProjects\assignment_demo1)
+2026-03-23T17:04:41.465+05:30  INFO 17676 --- [assignment_demo1] [           main] o.e.a.AssignmentDemo1Application         : No active profile set, falling back to 1 default profile: "default"
+2026-03-23T17:04:42.262+05:30  INFO 17676 --- [assignment_demo1] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-23T17:04:42.326+05:30  INFO 17676 --- [assignment_demo1] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 5 JPA repository interfaces.
+2026-03-23T17:04:42.940+05:30  INFO 17676 --- [assignment_demo1] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8085 (http)
+2026-03-23T17:04:42.954+05:30  INFO 17676 --- [assignment_demo1] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-23T17:04:42.955+05:30  INFO 17676 --- [assignment_demo1] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.18]
+2026-03-23T17:04:43.025+05:30  INFO 17676 --- [assignment_demo1] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1499 ms
+2026-03-23T17:04:43.251+05:30  INFO 17676 --- [assignment_demo1] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-23T17:04:43.299+05:30  INFO 17676 --- [assignment_demo1] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-23T17:04:43.824+05:30  INFO 17676 --- [assignment_demo1] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-23T17:04:43.861+05:30  INFO 17676 --- [assignment_demo1] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-23T17:04:44.051+05:30  INFO 17676 --- [assignment_demo1] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:librarydb user=SA
+2026-03-23T17:04:44.053+05:30  INFO 17676 --- [assignment_demo1] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-23T17:04:44.121+05:30  INFO 17676 --- [assignment_demo1] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:librarydb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: LIBRARYDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-23T17:04:45.313+05:30  INFO 17676 --- [assignment_demo1] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    create table authors (
+        id bigint generated by default as identity,
+        biography varchar(1000),
+        name varchar(150) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table books (
+        id bigint generated by default as identity,
+        available_copies integer not null,
+        category varchar(100),
+        isbn varchar(40) not null,
+        title varchar(200) not null,
+        total_copies integer not null,
+        author_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table issue_records (
+        id bigint generated by default as identity,
+        due_at timestamp(6) not null,
+        issued_at timestamp(6) not null,
+        returned_at timestamp(6),
+        status enum ('ISSUED','RETURNED') not null,
+        book_id bigint not null,
+        borrower_id bigint not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table roles (
+        id bigint generated by default as identity,
+        name varchar(40) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table user_roles (
+        user_id bigint not null,
+        role_id bigint not null,
+        primary key (user_id, role_id)
+    )
+Hibernate: 
+    create table users (
+        id bigint generated by default as identity,
+        active boolean not null,
+        full_name varchar(150) not null,
+        password varchar(120) not null,
+        username varchar(80) not null,
+        primary key (id)
+    )
+Hibernate: 
+    alter table if exists authors 
+       drop constraint if exists UK9mhkwvnfaarcalo4noabrin5j
+Hibernate: 
+    alter table if exists authors 
+       add constraint UK9mhkwvnfaarcalo4noabrin5j unique (name)
+Hibernate: 
+    alter table if exists books 
+       drop constraint if exists UKkibbepcitr0a3cpk3rfr7nihn
+Hibernate: 
+    alter table if exists books 
+       add constraint UKkibbepcitr0a3cpk3rfr7nihn unique (isbn)
+Hibernate: 
+    alter table if exists roles 
+       drop constraint if exists UKofx66keruapi6vyqpv6f2or37
+Hibernate: 
+    alter table if exists roles 
+       add constraint UKofx66keruapi6vyqpv6f2or37 unique (name)
+Hibernate: 
+    alter table if exists users 
+       drop constraint if exists UKr43af9ap4edm43mmtq01oddj6
+Hibernate: 
+    alter table if exists users 
+       add constraint UKr43af9ap4edm43mmtq01oddj6 unique (username)
+Hibernate: 
+    alter table if exists books 
+       add constraint FKfjixh2vym2cvfj3ufxj91jem7 
+       foreign key (author_id) 
+       references authors
+Hibernate: 
+    alter table if exists issue_records 
+       add constraint FK7vy21j5r9v9st5pblmij1gx1l 
+       foreign key (book_id) 
+       references books
+Hibernate: 
+    alter table if exists issue_records 
+       add constraint FKbp943dxqooewslusbmtsvuqbm 
+       foreign key (borrower_id) 
+       references users
+Hibernate: 
+    alter table if exists user_roles 
+       add constraint FKh8ciramu9cc9q3qcqiv4ue8a6 
+       foreign key (role_id) 
+       references roles
+Hibernate: 
+    alter table if exists user_roles 
+       add constraint FKhfh9dx7w3ubf1co1vdev94g3f 
+       foreign key (user_id) 
+       references users
+2026-03-23T17:04:45.420+05:30  INFO 17676 --- [assignment_demo1] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-23T17:04:45.526+05:30  INFO 17676 --- [assignment_demo1] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-23T17:04:46.990+05:30  INFO 17676 --- [assignment_demo1] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name libraryUserDetailsService
+2026-03-23T17:04:47.603+05:30  INFO 17676 --- [assignment_demo1] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8085 (http) with context path '/'
+
+Library Management System started
+Local URL: http://localhost:8085/
+Login URL: http://localhost:8085/login
+
+2026-03-23T17:04:47.610+05:30  INFO 17676 --- [assignment_demo1] [           main] o.e.a.AssignmentDemo1Application         : Started AssignmentDemo1Application in 6.612 seconds (process running for 7.038)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.name 
+    from
+        roles r1_0 
+    where
+        upper(r1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        roles
+        (name, id) 
+    values
+        (?, default)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.name 
+    from
+        roles r1_0 
+    where
+        upper(r1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        roles
+        (name, id) 
+    values
+        (?, default)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.name 
+    from
+        roles r1_0 
+    where
+        upper(r1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        roles
+        (name, id) 
+    values
+        (?, default)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.active,
+        u1_0.full_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.username)=upper(?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, full_name, password, username, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.active,
+        u1_0.full_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.username)=upper(?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, full_name, password, username, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.active,
+        u1_0.full_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.name,
+        u1_0.username 
+    from
+        users u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.id=r1_0.user_id 
+    left join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        upper(u1_0.username)=upper(?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, full_name, password, username, id) 
+    values
+        (?, ?, ?, ?, default)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.biography,
+        a1_0.name 
+    from
+        authors a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        authors
+        (biography, name, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.biography,
+        a1_0.name 
+    from
+        authors a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        authors
+        (biography, name, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.biography,
+        a1_0.name 
+    from
+        authors a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        authors
+        (biography, name, id) 
+    values
+        (?, ?, default)
+Hibernate: 
+    insert 
+    into
+        user_roles
+        (user_id, role_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.author_id,
+        b1_0.available_copies,
+        b1_0.category,
+        b1_0.isbn,
+        b1_0.title,
+        b1_0.total_copies 
+    from
+        books b1_0
+Hibernate: 
+    insert 
+    into
+        books
+        (author_id, available_copies, category, isbn, title, total_copies, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.author_id,
+        b1_0.available_copies,
+        b1_0.category,
+        b1_0.isbn,
+        b1_0.title,
+        b1_0.total_copies 
+    from
+        books b1_0
+Hibernate: 
+    insert 
+    into
+        books
+        (author_id, available_copies, category, isbn, title, total_copies, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.author_id,
+        b1_0.available_copies,
+        b1_0.category,
+        b1_0.isbn,
+        b1_0.title,
+        b1_0.total_copies 
+    from
+        books b1_0
+Hibernate: 
+    insert 
+    into
+        books
+        (author_id, available_copies, category, isbn, title, total_copies, id) 
+    values
+        (?, ?, ?, ?, ?, ?, default)
+2026-03-23T17:05:14.463+05:30  INFO 17676 --- [assignment_demo1] [nio-8085-exec-1] o.apache.tomcat.util.http.parser.Cookie  : A cookie header was received [g_state={"i_l":0,"i_ll":1773577950022,"i_b":"DtDG1U2yE1lFWTCzQ3yU4b23XqgkMkMEH01UpYxEOzk","i_e":{"enable_itp_optimization":0}}] that contained an invalid cookie. That cookie will be ignored.
+ Note: further occurrences of this error will be logged at DEBUG level.
+2026-03-23T17:05:14.474+05:30  INFO 17676 --- [assignment_demo1] [nio-8085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-23T17:05:14.474+05:30  INFO 17676 --- [assignment_demo1] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-23T17:05:14.476+05:30  INFO 17676 --- [assignment_demo1] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+^CTerminate batch job (Y/N)? 

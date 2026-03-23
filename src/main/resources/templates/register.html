@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Library Management System</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="auth-wrap">
+    <section class="auth-card">
+        <p class="eyebrow">Library Management System</p>
+        <h2>Create account</h2>
+        <p class="muted">Anyone can register here. New accounts are created as MEMBER users.</p>
+
+        <form action="/register" method="post" th:object="${registerForm}" class="grid-2">
+            <div class="alert error full" th:if="${#fields.hasGlobalErrors()}">
+                <div th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+            </div>
+            <div class="field full">
+                <label for="fullName">Full name</label>
+                <input id="fullName" type="text" th:field="*{fullName}" autocomplete="name" required>
+                <small class="muted" th:errors="*{fullName}"></small>
+            </div>
+            <div class="field full">
+                <label for="username">Username</label>
+                <input id="username" type="text" th:field="*{username}" autocomplete="username" required>
+                <small class="muted" th:errors="*{username}"></small>
+            </div>
+            <div class="field full">
+                <label for="password">Password</label>
+                <input id="password" type="password" th:field="*{password}" autocomplete="new-password" required>
+                <small class="muted" th:errors="*{password}"></small>
+            </div>
+            <div class="form-actions full">
+                <button type="submit" class="button">Register</button>
+                <a href="/login" class="button secondary">Back to login</a>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>
